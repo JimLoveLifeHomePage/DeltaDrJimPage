@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0067b8">
-<title>吉米大夫常用網頁</title>
+<title>吉米大夫的網頁百寶袋</title>
 <style>
 :root{
   --bg:#eef1f4; --surface:#fff; --ink:#15212b; --soft:#5d6b78; --line:#d9e0e6;
@@ -150,11 +152,11 @@ dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
     <div class="brand">
       <div class="logo">Δ</div>
       <div>
-        <h1 id="title">吉米大夫常用網頁</h1>
+        <h1 id="title">吉米大夫的網頁百寶袋</h1>
         <div class="sub" id="subtitle"></div>
       </div>
     </div>
-    <nav class="profiles" id="profiles" aria-label="切換身分"></nav>
+    <nav class="profiles" id="profiles" aria-label="切換分身"></nav>
   </header>
 </div>
 
@@ -162,19 +164,19 @@ dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
   <div class="wrap">
     <div class="row">
       <div class="search">
-        <input id="q" type="search" placeholder="搜尋網站，按 Enter 直接開啟第一個結果" autocomplete="off">
+        <input id="q" type="search" placeholder="想去哪？打幾個字，Enter 直接傳送" autocomplete="off">
         <kbd>/</kbd>
       </div>
-      <button class="tool" id="bgBtn" aria-pressed="true" title="開啟網站時留在本頁（在背景分頁開啟）">⤵<span class="lbl"> 背景開啟</span></button>
-      <button class="tool" id="detailBtn" aria-pressed="false" title="顯示或隱藏說明">☰<span class="lbl"> 說明</span></button>
-      <button class="tool" id="editBtn" aria-pressed="false" title="編輯、排序、新增">✏️<span class="lbl"> 編輯</span></button>
+      <button class="tool" id="bgBtn" aria-pressed="true" title="點了網站也不離開本頁，像忍者一樣在背景開">⤵<span class="lbl"> 偷偷開分頁</span></button>
+      <button class="tool" id="detailBtn" aria-pressed="false" title="顯示或隱藏每個網站的碎碎念">☰<span class="lbl"> 碎碎念</span></button>
+      <button class="tool" id="editBtn" aria-pressed="false" title="編輯、排序、新增">✏️<span class="lbl"> 改造</span></button>
     </div>
     <div class="chips" id="chips"></div>
     <div class="row edit-only" id="editTools" style="margin-top:9px;flex-wrap:wrap">
-      <button class="tool edit-only" id="addBtn">＋ 新增網站</button>
-      <button class="tool edit-only" id="exportBtn">⬇ 匯出備份</button>
-      <button class="tool edit-only" id="importBtn">⬆ 匯入備份</button>
-      <button class="tool edit-only" id="resetBtn">↺ 還原預設</button>
+      <button class="tool edit-only" id="addBtn">＋ 收編新網站</button>
+      <button class="tool edit-only" id="exportBtn">⬇ 打包行李</button>
+      <button class="tool edit-only" id="importBtn">⬆ 拆行李</button>
+      <button class="tool edit-only" id="resetBtn">↺ 時光倒流</button>
       <input type="file" id="importFile" accept="application/json" hidden>
     </div>
   </div>
@@ -184,25 +186,25 @@ dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
   <main id="app"></main>
 
   <details class="ws" id="ws">
-    <summary>📝 WebSpace <small>檔案名稱與內容紀錄（儲存於 Google Sheet）</small></summary>
+    <summary>📝 WebSpace・小抄櫃 <small>只存在這台瀏覽器，不會偷偷跑去雲端</small></summary>
     <div class="ws-body">
-      <div><label for="wsName">檔案名稱</label><input id="wsName" type="text" placeholder="例如：Aortic_Dissection_20260829.html"></div>
-      <div><label for="wsText">內容</label><textarea id="wsText" placeholder="輸入或貼上內容"></textarea></div>
+      <div><label for="wsName">檔案名稱</label><input id="wsName" type="text" placeholder="例如：今天午餐吃什麼.txt"></div>
+      <div><label for="wsText">內容</label><textarea id="wsText" placeholder="把靈感、咒語、或下班倒數貼在這裡"></textarea></div>
       <div class="ws-actions">
-        <button class="btn primary" id="wsSave">儲存紀錄</button>
+        <button class="btn primary" id="wsSave">藏起來</button>
         <button class="btn" id="wsClear">清除</button>
       </div>
-      <div><label for="wsFind">搜尋紀錄</label><input id="wsFind" type="text" placeholder="搜尋檔案名稱或內容"></div>
+      <div><label for="wsFind">搜尋紀錄</label><input id="wsFind" type="text" placeholder="翻找小抄"></div>
       <div id="wsList"></div>
     </div>
   </details>
 </div>
 
-<footer>拖曳排序與新增的網站只存在這個瀏覽器，可用「匯出備份」帶到其他瀏覽器。<br>© 2026 Jimmy Doctor</footer>
+<footer>你拖拉的排序只住在這個瀏覽器，換電腦請先「打包行李」。<br>© 2026 Jimmy Doctor・本頁未使用任何魔法，只用了 HTML</footer>
 
 <dialog id="dlg">
   <form method="dialog" id="form">
-    <h3 id="dlgTitle">新增網站</h3>
+    <h3 id="dlgTitle">收編新網站</h3>
     <label for="fTitle">名稱</label><input type="text" id="fTitle" required>
     <label for="fUrl">網址</label><input type="text" id="fUrl" placeholder="https://" required>
     <label for="fDesc">說明（選填）</label><input type="text" id="fDesc">
@@ -221,59 +223,58 @@ dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
    Data
 ========================================================= */
 const PROFILES = [
-  { id:"jimmy",  name:"吉米大夫",     title:"吉米大夫常用網頁",       sub:"AI、醫療、工作與生活的常用入口", color:"#0067b8" },
-  { id:"delta",  name:"載塔駐廠",     title:"載塔駐廠常用網頁",       sub:"廠區臨場服務與日常工具",         color:"#0f766e" },
-  { id:"cgu",    name:"我的對的學堂", title:"我的對的學堂常用網頁",   sub:"教學、研究與學校信箱",           color:"#7c3aed" },
-  { id:"ntsu",   name:"我的好學堂",   title:"我的好學堂常用網頁",     sub:"教學與研究入口",                 color:"#ea580c" },
-  { id:"med",    name:"白房子醫用",   title:"我的白房子醫用常用網頁", sub:"塑膠醫療體系、臨床雲端與醫療資訊", color:"#dc2626" },
-  { id:"admin",  name:"白房子行政",   title:"我的白房子行政常用網頁", sub:"塑膠醫療體系行政與通訊",         color:"#4338ca" }
+  { id:"jimmy",  name:"吉米大夫・本尊",     title:"吉米大夫的網頁百寶袋",       sub:"AI、醫療、工作與生活：一個頁面，什麼都有，只差咖啡", color:"#0067b8" },
+  { id:"delta",  name:"載塔駐廠・打卡",     title:"載塔駐廠的網頁百寶袋",       sub:"廠區駐診必備，連飲水機位置都想收進來",         color:"#0f766e" },
+  { id:"cgu",    name:"我的對的學堂", title:"我的對的學堂百寶袋",   sub:"教學、研究與學校信箱，專治信箱爆滿",           color:"#7c3aed" },
+  { id:"ntsu",   name:"我的好學堂",   title:"我的好學堂百寶袋",     sub:"教學與研究入口，好學堂，好心情",                 color:"#ea580c" },
+  { id:"med",    name:"白房子・白袍",   title:"我的白房子醫用百寶袋", sub:"臨床雲端與醫療資訊，白袍口袋放不下的都在這", color:"#dc2626" },
+  { id:"admin",  name:"白房子・公文",   title:"我的白房子行政百寶袋", sub:"行政與通訊專區，會議再多也找得到路",         color:"#4338ca" }
 ];
 const CATS = [
-  { id:"ai",     name:"AI 人工智慧",   hint:"對話・研究・寫作", icon:"🤖" },
+  { id:"ai",     name:"AI 軍師團",   hint:"聊天・研究・代寫", icon:"🤖" },
   { id:"clinic", name:"臨床與健康",    hint:"查證・排班・報備", icon:"🩺" },
-  { id:"cgmh",   name:"塑膠體系",      hint:"雲端・學習・通訊", icon:"🏥" },
-  { id:"mail",   name:"信箱",          hint:"",                 icon:"✉️" },
-  { id:"work",   name:"工作與開發",    hint:"筆記・Office・程式", icon:"🗂️" },
-  { id:"web",    name:"資訊與社群",    hint:"新聞・影音・股市", icon:"🌐" }
+  { id:"cgmh",   name:"塑膠宇宙",      hint:"雲端・學習・已讀", icon:"🏥" },
+  { id:"mail",   name:"信箱（永遠未讀）",          hint:"",                 icon:"✉️" },
+  { id:"work",   name:"搬磚與開發",    hint:"筆記・Office・Bug", icon:"🗂️" },
+  { id:"web",    name:"摸魚與社群",    hint:"新聞・影音・韭菜", icon:"🌐" }
 ];
 const DEFAULTS = [
-  { id:"chatgpt",  c:"ai", t:"ChatGPT",    d:"寫作、研究、分析、程式設計", u:"https://chatgpt.com/", i:"◎", star:1 },
-  { id:"claude",   c:"ai", t:"Claude",     d:"長文、推理與文件處理", u:"https://claude.ai/", i:"C", star:1 },
-  { id:"grok",     c:"ai", t:"Grok",       d:"即時資訊與推理", u:"https://grok.com/", i:"X" },
-  { id:"gemini",   c:"ai", t:"Gemini",     d:"問答、研究、規劃與學習", u:"https://gemini.google.com/", i:"✦" },
-  { id:"perplexity", c:"ai", t:"Perplexity AI", d:"附出處的 AI 搜尋與研究", u:"https://www.perplexity.ai/", i:"P" },
-  { id:"notebook", c:"ai", t:"NotebookLM", d:"用自己的文件做研究與筆記", u:"https://notebooklm.google.com/", i:"▤" },
-  { id:"writeai",  c:"ai", t:"寫作 AI 工具專區", d:"Perplexity、Gamma、Napkin AI、ElevenLabs 等", u:"AITopic/WritingAIPorta.html", i:"✍️" },
+  { id:"chatgpt",  c:"ai", t:"ChatGPT",    d:"萬能助理，連你的草稿都能救", u:"https://chatgpt.com/", i:"◎", star:1 },
+  { id:"claude",   c:"ai", t:"Claude",     d:"長文、推理、文件，一次吞下去", u:"https://claude.ai/", i:"C", star:1 },
+  { id:"grok",     c:"ai", t:"Grok",       d:"即時八卦與推理，嘴很快", u:"https://grok.com/", i:"X" },
+  { id:"gemini",   c:"ai", t:"Gemini",     d:"Google 家的聰明腦袋", u:"https://gemini.google.com/", i:"✦" },
+  { id:"perplexity", c:"ai", t:"Perplexity AI", d:"會附參考資料的 AI，不亂掰", u:"https://www.perplexity.ai/", i:"P" },
+  { id:"notebook", c:"ai", t:"NotebookLM", d:"餵它你的文件，它還你筆記", u:"https://notebooklm.google.com/", i:"▤" },
+  { id:"writeai",  c:"ai", t:"寫作 AI 工具專區", d:"Gamma、Napkin AI、ElevenLabs 等寫作神器", u:"AITopic/WritingAIPorta.html", i:"✍️" },
 
-  { id:"clintool", c:"clinic", t:"臨床工具集", d:"急診醫學計算機與處置指引", u:"https://cgmherlink-hub.github.io/ClinicalTool/", i:"🩺", star:1 },
-  { id:"report",   c:"clinic", t:"廠區報備",   d:"臨場健康服務與報備資料管理", u:"https://cgmherlink-hub.github.io/ReportData/", i:"📋" },
-  { id:"utd",      c:"clinic", t:"UpToDate",   d:"臨床醫學實證資料庫", u:"https://www.uptodate.com", i:"📚", star:1 },
-  { id:"emyway",   c:"clinic", t:"EmyWay",     d:"大夫行事曆與排班系統", u:"https://emyway.jct.org.tw/calendar/#/fc", i:"📅", star:1 },
-  { id:"clinicalkey", c:"clinic", t:"ClinicalKey", d:"臨床醫學資料庫・登入帳號為信箱（email）", u:"https://www.clinicalkey.com/#!/", i:"🔑" },
-  { id:"dhealth",  c:"clinic", t:"Delta Health Page", d:"健康資訊與醫療資源入口", u:"https://hmstw-admin.deltaww.com/es-delta/login.ssoLogin.do?token=eyJhbGciOiJSUzUxMiIsImtpZCI6IkRFTFRBX0FVVEhfUExBVEZPUk0ifQ.eyJlbWFpbCI6IiIsImVtcENvZGUiOiIiLCJleHAiOjE3OTI2NTgyMDAsImlhdCI6MTc5MjYzNjYwMCwiaXNzIjoiYXV0aG56LmRlbHRhd3cuY29tIiwiaXNzdWVyIjoiYXV0aG56LmRlbHRhd3cuY29tIiwibmFtZSI6IlYtRFIuQ0xGSVZFIiwic3ViIjoiVi1EUi5DTEZJVkUiLCJzdWJqZWN0IjoiVi1EUi5DTEZJVkUiLCJ0eXBlIjoiRU1QTCIsInVwbiI6IlYtRFIuQ0xGSVZFQGRlbHRhd3cuY29tIn0.MJCKL0CWq1df9fpQgTFuE-lpEmtDHsif6U0cFu4bWuB3Xkd0fNnFo7b8VZvN1MSCl6Uwxq-tm7RgDCNZ9AQ5eEma-RBsUfsoz6HqiItmKFDZG5ydiy-9DU8nXYyW_2Zfa4HF5BlfD8tqU15pk9A8GLJ7SqAp6s6q05CuR09pgQJC-p_Sg4Scrpz1-CtNdfKBzp8iXqTkyJJheBtm86JpZZz19VLMOpyttMC3qT_40OWPuLSckYFpRLE4NaW60rxDKgk3Jz24hSjfpvY4qhG2lBfh0Tdjk2URKKstgRaNzt_zPB9lW4_7gwBVOYCrK6GYkaL-4RUJVT52ncH4dFEbsw", i:"❤️" },
-  { id:"vital",    c:"clinic", t:"粒粒生技",   d:"產品介紹與保健資訊", u:"https://sites.google.com/view/vitalgrans/home?authuser=0", i:"🌾" },
+  { id:"clintool", c:"clinic", t:"臨床工具集", d:"急診計算機與處置指引，心算請休息", u:"https://cgmherlink-hub.github.io/ClinicalTool/", i:"🩺", star:1 },
+  { id:"report",   c:"clinic", t:"廠區報備",   d:"廠區報備資料，少填一格就會被追殺", u:"https://cgmherlink-hub.github.io/ReportData/", i:"📋" },
+  { id:"utd",      c:"clinic", t:"UpToDate",   d:"臨床實證寶庫，查完就變聰明", u:"https://www.uptodate.com", i:"📚", star:1 },
+  { id:"emyway",   c:"clinic", t:"EmyWay",     d:"大夫行事曆與排班，誰值班一目了然", u:"https://emyway.jct.org.tw/calendar/#/fc", i:"📅", star:1 },
+  { id:"clinicalkey", c:"clinic", t:"ClinicalKey", d:"臨床資料庫・帳號是 email，別再試密碼了", u:"https://www.clinicalkey.com/#!/", i:"🔑" },
+  { id:"dhealth",  c:"clinic", t:"Delta Health Page", d:"健康資訊入口，保重身體才能繼續班", u:"https://hmstw-admin.deltaww.com/es-delta/", i:"❤️" },
+  { id:"vital",    c:"clinic", t:"粒粒生技",   d:"粒粒生技，穀物般的養生情報", u:"https://sites.google.com/view/vitalgrans/home?authuser=0", i:"🌾" },
 
-  { id:"cloud",    c:"cgmh", t:"塑膠雲端",   d:"塑膠紀念白房子雲端服務", u:"https://cloud.cgmh.org.tw/", i:"🏥", star:1 },
-  { id:"learn",    c:"cgmh", t:"塑膠學習網", d:"數位學習與課程平台", u:"https://llg.cgmh.org.tw/", i:"🎓" },
-  { id:"msg",      c:"cgmh", t:"塑膠即時通", d:"體系內部即時通訊", u:"https://cghmesg.cgmh.org.tw/", i:"💬" },
+  { id:"cloud",    c:"cgmh", t:"塑膠雲端",   d:"白房子雲端，飄在天上的辦公室", u:"https://cloud.cgmh.org.tw/", i:"🏥", star:1 },
+  { id:"learn",    c:"cgmh", t:"塑膠學習網", d:"數位學習，把時數刷滿的好地方", u:"https://llg.cgmh.org.tw/", i:"🎓" },
+  { id:"msg",      c:"cgmh", t:"塑膠即時通", d:"體系即時通，已讀不回請自重", u:"https://cghmesg.cgmh.org.tw/", i:"💬" },
 
-  { id:"gmail",    c:"mail", t:"Gmail",           d:"Google 電子郵件", u:"https://mail.google.com/mail/u/0/#inbox", i:"✉️", star:1 },
-  { id:"hinet",    c:"mail", t:"Hinet 信箱",      d:"中華電信 Webmail", u:"https://webmail.hinet.net/", i:"📧" },
-  { id:"cgumail",  c:"mail", t:"我的對的學堂信箱", d:"學校電子郵件系統", u:"https://mail01.cgu.edu.tw", i:"📧" },
+  { id:"gmail",    c:"mail", t:"Gmail",           d:"Google 信箱，每天準時被訂閱信淹沒", u:"https://mail.google.com/mail/u/0/#inbox", i:"✉️", star:1 },
+  { id:"hinet",    c:"mail", t:"Hinet 信箱",      d:"中華電信 Webmail，復古但可靠", u:"https://webmail.hinet.net/", i:"📧" },
+  { id:"cgumail",  c:"mail", t:"我的對的學堂信箱", d:"學校信箱，裡面有你錯過的公告", u:"https://mail01.cgu.edu.tw", i:"📧" },
 
-  { id:"blogger",  c:"work", t:"Blogger",     d:"吉米大夫部落格文章管理", u:"https://www.blogger.com/blog/posts/8498723086197321217", i:"B" },
-  { id:"evernote", c:"work", t:"Evernote",    d:"筆記、任務與知識管理", u:"https://evernote.com/", i:"E" },
-  { id:"office",   c:"work", t:"Microsoft 365", d:"Word、Excel、PowerPoint、Outlook、OneDrive", u:"https://www.office.com/", i:"▦" },
-  { id:"github",   c:"work", t:"GitHub",      d:"個人主頁專案原始碼", u:"https://github.com/DeltaOnDutyDoctor/DrDeltaChenHomePage", i:"🐙" },
-  { id:"browsers", c:"work", t:"Portable Browsers", d:"免安裝可攜式瀏覽器下載", u:"BrowserDownload/PortableBrowserDownload.html", i:"🌐" },
-  { id:"wayground", c:"work", t:"Wayground", d:"互動式測驗與課堂教學平台（管理探索頁）", u:"https://wayground.com/explore/admin", i:"🎯" },
+  { id:"blogger",  c:"work", t:"Blogger",     d:"部落格後台，靈感的垃圾場", u:"https://www.blogger.com/blog/posts/8498723086197321217", i:"B" },
+  { id:"evernote", c:"work", t:"Evernote",    d:"筆記大象，什麼都記得，包括你忘的", u:"https://evernote.com/", i:"E" },
+  { id:"office",   c:"work", t:"Microsoft 365", d:"Word、Excel、PowerPoint，辦公室三劍客", u:"https://www.office.com/", i:"▦" },
+  { id:"github",   c:"work", t:"GitHub",      d:"個人主頁原始碼，Bug 的老巢", u:"https://github.com/DeltaOnDutyDoctor/DrDeltaChenHomePage", i:"🐙" },
+  { id:"browsers", c:"work", t:"Portable Browsers", d:"免安裝瀏覽器，隨身攜帶的逃生口", u:"BrowserDownload/PortableBrowserDownload.html", i:"🌐" },
+  { id:"wayground", c:"work", t:"Wayground", d:"互動測驗平台，讓學生睜開眼睛的魔法", u:"https://wayground.com/explore/admin", i:"🎯" },
 
-  { id:"fb",       c:"web", t:"Facebook",    d:"貼文、訊息、社團與粉絲專頁", u:"https://www.facebook.com/", i:"f" },
-  { id:"yt",       c:"web", t:"YouTube",     d:"醫學教育、演講與新聞", u:"https://www.youtube.com/", i:"▶" },
-  { id:"yahoo",    c:"web", t:"Yahoo! 奇摩", d:"新聞、氣象與生活資訊", u:"https://tw.yahoo.com/", i:"Y!" },
-  { id:"stock",    c:"web", t:"Yahoo! 股市", d:"台股、美股與財經新聞", u:"https://tw.stock.yahoo.com/", i:"📈" }
+  { id:"fb",       c:"web", t:"Facebook",    d:"貼文、社團與粉專，一滑就是半小時", u:"https://www.facebook.com/", i:"f" },
+  { id:"yt",       c:"web", t:"YouTube",     d:"醫學教育與演講，順便看到第 8 隻貓", u:"https://www.youtube.com/", i:"▶" },
+  { id:"yahoo",    c:"web", t:"Yahoo! 奇摩", d:"新聞、氣象與生活，出門前看一眼", u:"https://tw.yahoo.com/", i:"Y!" },
+  { id:"stock",    c:"web", t:"Yahoo! 股市", d:"台股美股行情，紅綠燈比號誌還刺激", u:"https://tw.stock.yahoo.com/", i:"📈" }
 ];
-const WS_API_URL = "https://script.google.com/macros/s/AKfycbx-GzQCysu0nQU0V586ihU6q9JuyHnkniND8v5nsNorKQdUOvhHSQNXqxD-rN11lwT-/exec";
 
 /* =========================================================
    State (localStorage, always guarded)
@@ -301,6 +302,7 @@ const S = {
 };
 const persist = () => store.set(KEY, { cards:S.cards, clicks:S.clicks, seen:DEFAULTS.map(c => c.id) });
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const safeUrl = u => { u = String(u || "").trim(); if (/^[a-z][a-z0-9+.\-]*:/i.test(u)) return /^https?:\/\//i.test(u) ? u : "#"; return u || "#"; };
 const $ = id => document.getElementById(id);
 const profile = () => PROFILES.find(p => p.id === S.profile) || PROFILES[0];
 
@@ -338,7 +340,7 @@ const clickKey = c => S.profile + ":" + c.id;
 function tile(c, opts){
   const n = (opts && opts.badge && S.clicks[clickKey(c)]) || 0;
   return `<div class="tile" data-id="${esc(c.id)}"${S.editing && !(opts && opts.badge) ? ' draggable="true"' : ''}>
-    <a class="hit" href="${esc(c.u)}" target="_blank" rel="noopener noreferrer" title="${esc(c.d || c.t)}">
+    <a class="hit" href="${esc(safeUrl(c.u))}" target="_blank" rel="noopener noreferrer" title="${esc(c.d || c.t)}">
       <span class="ic">${esc(c.i || "🔗")}</span>
       <span class="tx"><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span>
       ${n ? `<span class="count">${n}</span>` : ""}
@@ -369,7 +371,7 @@ function render(){
     const ranked = top.length > 0;
     if (!ranked) top = rest.filter(c => c.star);
     top = pinned.concat(top).slice(0, 8);
-    if (top.length) html += `<section class="group fav"><h2>⭐ 常用<small>Gmail 固定在最前，其餘${ranked ? "依點擊次數排序" : "點擊後自動排序"}</small></h2>
+    if (top.length) html += `<section class="group fav"><h2>⭐ 本命清單<small>Gmail 永遠 C 位，其餘${ranked ? "按點擊次數論資排輩" : "多點幾下就會自動排名"}</small></h2>
       <div class="grid">${top.map(c => tile(c, { badge:true })).join("")}</div></section>`;
   }
 
@@ -377,11 +379,11 @@ function render(){
     if (S.cat && S.cat !== k.id) return;
     const list = pool.filter(c => c.c === k.id && matches(c, q));
     if (!list.length && !(S.editing && !q)) return;
-    html += `<section class="group" id="cat-${k.id}"><h2><span>${k.icon} ${k.name}${k.hint ? `<small>${k.hint}</small>` : ""}</span>${k.id === "ai" && list.length ? `<button class="openall" data-openall="ai" title="在背景分頁一次開啟全部 AI 網站">全部開啟 ${list.length}</button>` : ""}</h2>
+    html += `<section class="group" id="cat-${k.id}"><h2><span>${k.icon} ${k.name}${k.hint ? `<small>${k.hint}</small>` : ""}</span>${k.id === "ai" && list.length ? `<button class="openall" data-openall="ai" title="一次召喚全部 AI 網站">召喚全員 ${list.length}</button>` : ""}</h2>
       <div class="grid">${list.map(c => tile(c)).join("")}</div></section>`;
   });
 
-  if (!html || (q && !pool.some(c => matches(c, q)))) html = `<div class="empty">找不到符合的網站，換個關鍵字試試。</div>`;
+  if (!html || (q && !pool.some(c => matches(c, q)))) html = `<div class="empty">翻遍百寶袋也沒找到，換個關鍵字吧。</div>`;
   $("app").innerHTML = html;
 }
 
@@ -402,7 +404,7 @@ $("app").addEventListener("click", e => {
   if (act){
     e.preventDefault();
     if (act.dataset.act === "edit") openDialog(id);
-    if (act.dataset.act === "del" && confirm("確定要刪除這個網站嗎？")){
+    if (act.dataset.act === "del" && confirm("真的要跟這個網站說再見嗎？")){
       S.cards = S.cards.filter(c => c.id !== id); persist(); render();
     }
     return;
@@ -418,8 +420,8 @@ $("app").addEventListener("click", e => {
 $("app").addEventListener("click", e => {
   const b = e.target.closest("[data-openall]"); if (!b || S.editing) return;
   const list = S.cards.filter(c => inProfile(c) && c.c === b.dataset.openall);
-  list.forEach(c => { countClick(c.id); openBg(new URL(c.u, location.href).href); });
-  toast(`已在背景開啟 ${list.length} 個網站`);
+  list.forEach(c => { countClick(c.id); safeUrl(c.u) !== "#" && openBg(new URL(safeUrl(c.u), location.href).href); });
+  toast(`已派出 ${list.length} 個分頁忍者`);
 });
 $("app").addEventListener("auxclick", e => {
   const t = e.target.closest(".tile");
@@ -489,7 +491,7 @@ document.addEventListener("keydown", e => {
 $("bgBtn").addEventListener("click", () => {
   S.bg = !S.bg; store.set("jimmy_portal_bg", S.bg);
   $("bgBtn").setAttribute("aria-pressed", S.bg);
-  toast(S.bg ? "背景開啟：點網站會在背景分頁開啟，畫面留在這裡" : "一般開啟：點網站會直接跳到新分頁");
+  toast(S.bg ? "忍者模式 ON：網站在背景開，你繼續坐鎮此處" : "普通模式：點了就直接飛過去");
 });
 $("detailBtn").addEventListener("click", () => {
   S.detail = !S.detail; store.set("jimmy_portal_detail", S.detail);
@@ -526,6 +528,7 @@ $("form").addEventListener("submit", e => {
   e.preventDefault();
   let url = $("fUrl").value.trim();
   if (!/:\/\//.test(url) && !/\.html?$/i.test(url)) url = "https://" + url;
+  if (safeUrl(url) === "#"){ alert("網址只能是 http(s) 開頭，這個連結被門衛攔下了。"); return; }
   const data = {
     t: $("fTitle").value.trim(), u: url, d: $("fDesc").value.trim(),
     i: $("fIcon").value.trim() || "📌", c: $("fCat").value,
@@ -538,7 +541,7 @@ $("form").addEventListener("submit", e => {
 
 /* ---- reset / backup ---- */
 $("resetBtn").addEventListener("click", () => {
-  if (!confirm("還原預設網站清單？你新增與排序的內容會被清除，點擊紀錄會保留。")) return;
+  if (!confirm("要回到出廠設定嗎？你的新增與排序會消失，點擊紀錄會留下。")) return;
   S.cards = clone(DEFAULTS); persist(); render();
 });
 $("exportBtn").addEventListener("click", () => {
@@ -554,56 +557,42 @@ $("importFile").addEventListener("change", e => {
   r.onload = () => {
     try {
       const d = JSON.parse(r.result);
-      if (!Array.isArray(d.cards) || !d.cards.every(c => c.id && c.t && c.u && c.c)) throw new Error("格式不符");
+      if (!Array.isArray(d.cards) || !d.cards.every(c => c.id && c.t && c.u && c.c && safeUrl(c.u) !== "#")) throw new Error("格式不符");
       S.cards = d.cards; S.clicks = d.clicks || {}; persist(); render();
-    } catch(err){ alert("匯入失敗：" + err.message); }
+    } catch(err){ alert("拆行李失敗：" + err.message); }
     e.target.value = "";
   };
   r.readAsText(f);
 });
 
 /* =========================================================
-   WebSpace (Google Sheet via Apps Script) — loads on first open
+   WebSpace — notes stay in this browser only (no network)
 ========================================================= */
-let wsCache = [], wsLoaded = false;
-async function wsCall(opts, query){
-  const res = await fetch(WS_API_URL + (query || ""), opts);
-  const data = await res.json();
-  if (!data.success) throw new Error(data.error || "操作失敗");
-  return data;
-}
-async function wsLoad(){
-  $("wsList").innerHTML = `<p class="note">讀取中…</p>`;
-  try { wsCache = (await wsCall({}, "?action=list")).records; wsLoaded = true; wsRender(); }
-  catch(err){ $("wsList").innerHTML = `<p class="note">無法連線至 Google Sheet：${esc(err.message)}</p>`; }
-}
+const WSKEY = "jimmy_portal_ws";
+let wsCache = store.get(WSKEY, []);
+const wsSaveAll = () => store.set(WSKEY, wsCache);
 function wsRender(){
   const s = $("wsFind").value.trim().toLowerCase();
   const list = wsCache.filter(r => (r.filename + " " + r.content).toLowerCase().includes(s));
   $("wsList").innerHTML = list.length ? list.map(r => `
     <div class="rec"><div class="rec-h"><div><b>📁 ${esc(r.filename)}</b><small>${esc(r.date)}</small></div>
     <button data-del="${esc(r.id)}">刪除</button></div><pre>${esc(r.content)}</pre></div>`).join("")
-    : `<p class="note">目前沒有紀錄。</p>`;
+    : `<p class="note">小抄櫃空空如也，連蜘蛛都搬走了。</p>`;
 }
-$("ws").addEventListener("toggle", () => { if ($("ws").open && !wsLoaded) wsLoad(); });
 $("wsFind").addEventListener("input", wsRender);
 $("wsClear").addEventListener("click", () => { $("wsName").value = ""; $("wsText").value = ""; });
-$("wsSave").addEventListener("click", async () => {
+$("wsSave").addEventListener("click", () => {
   const filename = $("wsName").value.trim(), content = $("wsText").value.trim();
-  if (!filename || !content){ alert("請輸入檔案名稱與內容。"); return; }
-  const b = $("wsSave"); b.disabled = true; b.textContent = "儲存中…";
-  try {
-    await wsCall({ method:"POST", body:JSON.stringify({ action:"add", filename, content }) });
-    $("wsName").value = ""; $("wsText").value = ""; await wsLoad();
-  } catch(err){ alert("儲存失敗：" + err.message); }
-  b.disabled = false; b.textContent = "儲存紀錄";
+  if (!filename || !content){ alert("名稱和內容都要寫，空白小抄連老師都不收。"); return; }
+  wsCache.unshift({ id: "n" + Date.now(), filename, content, date: new Date().toLocaleString() });
+  wsSaveAll(); $("wsName").value = ""; $("wsText").value = ""; wsRender(); toast("小抄已藏好 🤫");
 });
-$("wsList").addEventListener("click", async e => {
+$("wsList").addEventListener("click", e => {
   const id = e.target.dataset.del;
-  if (!id || !confirm("確定要刪除這筆紀錄嗎？")) return;
-  try { await wsCall({ method:"POST", body:JSON.stringify({ action:"delete", id }) }); await wsLoad(); }
-  catch(err){ alert("刪除失敗：" + err.message); }
+  if (!id || !confirm("真的要銷毀這張小抄嗎？")) return;
+  wsCache = wsCache.filter(r => r.id !== id); wsSaveAll(); wsRender();
 });
+wsRender();
 
 /* =========================================================
    Boot — #delta, #cgu … deep-link straight to a profile
