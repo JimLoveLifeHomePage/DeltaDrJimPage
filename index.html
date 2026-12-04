@@ -258,6 +258,7 @@ const DEFAULTS = [
   { id:"cloud",    c:"cgmh", t:"塑膠雲端",   d:"白房子雲端，飄在天上的辦公室", u:"https://cloud.cgmh.org.tw/", i:"🏥", star:1 },
   { id:"learn",    c:"cgmh", t:"塑膠學習網", d:"數位學習，把時數刷滿的好地方", u:"https://llg.cgmh.org.tw/", i:"🎓" },
   { id:"msg",      c:"cgmh", t:"塑膠即時通", d:"體系即時通，已讀不回請自重", u:"https://cghmesg.cgmh.org.tw/", i:"💬" },
+  { id:"cgmhlib",  c:"cgmh", t:"塑膠圖書館電子資源", d:"圖書館光碟與電子資源入口，查文獻的後門", u:"https://www1.cgmh.org.tw/library/cdrom/c6.html", i:"📖" },
 
   { id:"gmail",    c:"mail", t:"Gmail",           d:"Google 信箱，每天準時被訂閱信淹沒", u:"https://mail.google.com/mail/u/0/#inbox", i:"✉️", star:1 },
   { id:"hinet",    c:"mail", t:"Hinet 信箱",      d:"中華電信 Webmail，復古但可靠", u:"https://webmail.hinet.net/", i:"📧" },
@@ -287,7 +288,7 @@ const store = {
 const clone = o => JSON.parse(JSON.stringify(o));
 const saved = store.get(KEY, null);
 /* Newly added default sites are appended to existing saved lists once (deleted ones stay deleted). */
-const seen = new Set(saved && saved.seen ? saved.seen : DEFAULTS.map(c => c.id).filter(id => id !== "wayground"));
+const seen = new Set(saved && saved.seen ? saved.seen : DEFAULTS.map(c => c.id).filter(id => id !== "wayground" && id !== "cgmhlib"));
 const initialCards = saved && Array.isArray(saved.cards) ? saved.cards : clone(DEFAULTS);
 if (saved) DEFAULTS.forEach(d => { if (!seen.has(d.id) && !initialCards.some(c => c.id === d.id)) initialCards.push(clone(d)); });
 const S = {
