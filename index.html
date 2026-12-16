@@ -265,6 +265,7 @@ const DEFAULTS = [
   { id:"ntsuee", c:"edu", t:"NTSU ee-Class", d:"國立體育大學數位學習平台", u:"https://eeclass2.ntsu.edu.tw/", i:"🎓" },
   { id:"clintool", c:"clinic", t:"臨床工具集", d:"急診計算機與處置指引，心算請休息", u:"https://cgmherlink-hub.github.io/ClinicalTool/", i:"🩺", star:1 },
   { id:"report",   c:"clinic", t:"廠區報備",   d:"廠區報備資料，少填一格就會被追殺", u:"https://cgmherlink-hub.github.io/ReportData/", i:"📋" },
+  { id:"usreport", c:"clinic", t:"US Report", d:"長庚雲端的 US Report 網頁", u:"https://aicloud-services.cgmf.org.tw/21c481ee-a64b-4f5b-bd2c-5180bde340c0/us-report-web", i:"📝" },
   { id:"utd",      c:"clinic", t:"UpToDate",   d:"臨床實證寶庫，查完就變聰明", u:"https://www.uptodate.com", i:"📚", star:1 },
   { id:"emyway",   c:"clinic", t:"EmyWay",     d:"大夫行事曆與排班，誰值班一目了然", u:"https://emyway.jct.org.tw/calendar/#/fc", i:"📅", star:1 },
   { id:"clinicalkey", c:"clinic", t:"ClinicalKey", d:"臨床資料庫・帳號是 email，別再試密碼了", u:"https://www.clinicalkey.com/#!/", i:"🔑" },
@@ -304,7 +305,7 @@ const store = {
 const clone = o => JSON.parse(JSON.stringify(o));
 const saved = store.get(KEY, null);
 /* Newly added default sites are appended to existing saved lists once (deleted ones stay deleted). */
-const seen = new Set(saved && saved.seen ? saved.seen : DEFAULTS.map(c => c.id).filter(id => !["wayground","cgmhlib","copilot","huggingface","consensus","elicit","scispace","semantic","connected","rabbit","paperpal","ntsuee"].includes(id)));
+const seen = new Set(saved && saved.seen ? saved.seen : DEFAULTS.map(c => c.id).filter(id => !["usreport","wayground","cgmhlib","copilot","huggingface","consensus","elicit","scispace","semantic","connected","rabbit","paperpal","ntsuee"].includes(id)));
 const initialCards = saved && Array.isArray(saved.cards) ? saved.cards : clone(DEFAULTS);
 if (saved) DEFAULTS.forEach(d => { if (!seen.has(d.id) && !initialCards.some(c => c.id === d.id)) initialCards.push(clone(d)); });
 const S = {
