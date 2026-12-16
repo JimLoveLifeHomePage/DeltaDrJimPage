@@ -144,6 +144,7 @@ dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 @media (prefers-reduced-motion:no-preference){
   .tile{transition:border-color .12s}
 }
+@media (min-width:721px){.chips{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -164,7 +165,7 @@ dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
   <div class="wrap">
     <div class="row">
       <div class="search">
-        <input id="q" type="search" placeholder="想去哪？打幾個字，Enter 直接傳送" autocomplete="off">
+        <input id="q" type="search" aria-label="搜尋網站" placeholder="想去哪？打幾個字，Enter 直接傳送" autocomplete="off">
         <kbd>/</kbd>
       </div>
       <button class="tool" id="bgBtn" aria-pressed="true" title="點了網站也不離開本頁，像忍者一樣在背景開">⤵<span class="lbl"> 偷偷開分頁</span></button>
@@ -231,9 +232,14 @@ const PROFILES = [
   { id:"admin",  name:"白房子・公文",   title:"我的白房子行政百寶袋", sub:"行政與通訊專區，會議再多也找得到路",         color:"#4338ca" }
 ];
 const CATS = [
-  { id:"ai",     name:"AI 軍師團",   hint:"聊天・研究・代寫", icon:"🤖" },
+  { id:"ai",     name:"AI 軍師團",   hint:"通用 AI 助理・研究・代寫", icon:"🤖" },
+  { id:"aimodel", name:"AI 模型與開發", hint:"", icon:"🧠" },
+  { id:"aisearch", name:"AI 學術搜尋與實證研究", hint:"", icon:"🔬" },
+  { id:"litmap", name:"文獻探索與引用關聯分析", hint:"", icon:"🗺️" },
+  { id:"aiwrite", name:"學術寫作與論文潤稿", hint:"", icon:"✍️" },
   { id:"clinic", name:"臨床與健康",    hint:"查證・排班・報備", icon:"🩺" },
   { id:"cgmh",   name:"塑膠宇宙",      hint:"雲端・學習・已讀", icon:"🏥" },
+  { id:"edu", name:"教育與學習平台", hint:"", icon:"🎓" },
   { id:"mail",   name:"信箱（永遠未讀）",          hint:"",                 icon:"✉️" },
   { id:"work",   name:"搬磚與開發",    hint:"筆記・Office・Bug", icon:"🗂️" },
   { id:"web",    name:"摸魚與社群",    hint:"新聞・影音・韭菜", icon:"🌐" }
@@ -243,10 +249,20 @@ const DEFAULTS = [
   { id:"claude",   c:"ai", t:"Claude",     d:"長文、推理、文件，一次吞下去", u:"https://claude.ai/", i:"C", star:1 },
   { id:"grok",     c:"ai", t:"Grok",       d:"即時八卦與推理，嘴很快", u:"https://grok.com/", i:"X" },
   { id:"gemini",   c:"ai", t:"Gemini",     d:"Google 家的聰明腦袋", u:"https://gemini.google.com/", i:"✦" },
+  { id:"copilot", c:"ai", t:"Microsoft Copilot", d:"微軟的 AI 助理，可問答、寫作與整理資訊", u:"https://www.microsoft.com/zh-tw/copilot", i:"✧" },
   { id:"perplexity", c:"ai", t:"Perplexity AI", d:"會附參考資料的 AI，不亂掰", u:"https://www.perplexity.ai/", i:"P" },
   { id:"notebook", c:"ai", t:"NotebookLM", d:"餵它你的文件，它還你筆記", u:"https://notebooklm.google.com/", i:"▤" },
   { id:"writeai",  c:"ai", t:"寫作 AI 工具專區", d:"Gamma、Napkin AI、ElevenLabs 等寫作神器", u:"AITopic/WritingAIPorta.html", i:"✍️" },
 
+  { id:"huggingface", c:"aimodel", t:"Hugging Face", d:"分享與探索 AI 模型、資料集及應用的開發社群", u:"https://huggingface.co/", i:"🤗" },
+  { id:"consensus", c:"aisearch", t:"Consensus", d:"從研究文獻中尋找問題解答的 AI 學術搜尋引擎", u:"https://consensus.app/", i:"≈" },
+  { id:"elicit", c:"aisearch", t:"Elicit", d:"AI 研究助理，協助搜尋、摘要論文與擷取資料", u:"https://elicit.com/", i:"E" },
+  { id:"scispace", c:"aisearch", t:"SciSpace", d:"搜尋文獻並以 AI 輔助閱讀、理解論文", u:"https://scispace.com/", i:"S" },
+  { id:"semantic", c:"aisearch", t:"Semantic Scholar", d:"Ai2 提供的免費 AI 學術文獻搜尋工具", u:"https://www.semanticscholar.org/", i:"🔎" },
+  { id:"connected", c:"litmap", t:"Connected Papers", d:"以視覺化圖譜探索相關論文", u:"https://www.connectedpapers.com/", i:"🕸️" },
+  { id:"rabbit", c:"litmap", t:"ResearchRabbit", d:"從種子論文延伸探索文獻與引用關聯", u:"https://www.researchrabbit.ai/", i:"🐇" },
+  { id:"paperpal", c:"aiwrite", t:"Paperpal", d:"學術英文寫作、文法檢查與潤稿輔助", u:"https://paperpal.com/home-v4", i:"🖋️" },
+  { id:"ntsuee", c:"edu", t:"NTSU ee-Class", d:"國立體育大學數位學習平台", u:"https://eeclass2.ntsu.edu.tw/", i:"🎓" },
   { id:"clintool", c:"clinic", t:"臨床工具集", d:"急診計算機與處置指引，心算請休息", u:"https://cgmherlink-hub.github.io/ClinicalTool/", i:"🩺", star:1 },
   { id:"report",   c:"clinic", t:"廠區報備",   d:"廠區報備資料，少填一格就會被追殺", u:"https://cgmherlink-hub.github.io/ReportData/", i:"📋" },
   { id:"utd",      c:"clinic", t:"UpToDate",   d:"臨床實證寶庫，查完就變聰明", u:"https://www.uptodate.com", i:"📚", star:1 },
@@ -288,7 +304,7 @@ const store = {
 const clone = o => JSON.parse(JSON.stringify(o));
 const saved = store.get(KEY, null);
 /* Newly added default sites are appended to existing saved lists once (deleted ones stay deleted). */
-const seen = new Set(saved && saved.seen ? saved.seen : DEFAULTS.map(c => c.id).filter(id => id !== "wayground" && id !== "cgmhlib"));
+const seen = new Set(saved && saved.seen ? saved.seen : DEFAULTS.map(c => c.id).filter(id => !["wayground","cgmhlib","copilot","huggingface","consensus","elicit","scispace","semantic","connected","rabbit","paperpal","ntsuee"].includes(id)));
 const initialCards = saved && Array.isArray(saved.cards) ? saved.cards : clone(DEFAULTS);
 if (saved) DEFAULTS.forEach(d => { if (!seen.has(d.id) && !initialCards.some(c => c.id === d.id)) initialCards.push(clone(d)); });
 const S = {
